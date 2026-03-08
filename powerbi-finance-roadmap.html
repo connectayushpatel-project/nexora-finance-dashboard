@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power BI Finance Project — 8-Hour Battle Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #1e2530;
+    --accent: #00d4aa;
+    --accent2: #ff6b35;
+    --accent3: #4f9eff;
+    --warn: #ffd166;
+    --text: #e8edf3;
+    --muted: #5a6478;
+    --muted2: #8a95a8;
+    --code-bg: #0d1117;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0c0f 0%, #0d1520 50%, #0a1510 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(79,158,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,170,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted2);
+    max-width: 560px;
+    font-weight: 400;
+    margin-bottom: 30px;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .pill-green { color: var(--accent); border-color: rgba(0,212,170,0.3); background: rgba(0,212,170,0.05); }
+  .pill-orange { color: var(--accent2); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.05); }
+  .pill-blue { color: var(--accent3); border-color: rgba(79,158,255,0.3); background: rgba(79,158,255,0.05); }
+  .pill-yellow { color: var(--warn); border-color: rgba(255,209,102,0.3); background: rgba(255,209,102,0.05); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* TIMELINE NAV */
+  .timeline-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 40px 0;
+  }
+  .tblock {
+    background: var(--surface);
+    padding: 16px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .tblock-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .tblock-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .tblock-label {
+    font-size: 11px;
+    color: var(--muted2);
+  }
+  .tblock.active { background: rgba(0,212,170,0.06); }
+  .tblock.active .tblock-time { color: var(--accent); }
+
+  /* SECTION */
+  .section {
+    margin: 48px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .num-green { background: rgba(0,212,170,0.15); color: var(--accent); }
+  .num-orange { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .num-blue { background: rgba(79,158,255,0.15); color: var(--accent3); }
+  .num-yellow { background: rgba(255,209,102,0.15); color: var(--warn); }
+  .num-purple { background: rgba(167,139,250,0.15); color: #a78bfa; }
+
+  .section-title { font-size: 18px; font-weight: 700; }
+  .section-meta {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .section-body { padding: 24px; background: var(--surface2); }
+
+  /* PROBLEM BOX */
+  .problem-box {
+    background: linear-gradient(135deg, rgba(0,212,170,0.04), rgba(79,158,255,0.04));
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .problem-box h3 { color: var(--accent); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+  .problem-box p { font-size: 15px; color: var(--muted2); line-height: 1.7; }
+
+  /* TABLE SCHEMA */
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .table-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .table-card-header {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fact-header { background: rgba(255,107,53,0.12); color: var(--accent2); border-bottom: 1px solid rgba(255,107,53,0.2); }
+  .dim-header { background: rgba(79,158,255,0.1); color: var(--accent3); border-bottom: 1px solid rgba(79,158,255,0.2); }
+  .bridge-header { background: rgba(167,139,250,0.1); color: #a78bfa; border-bottom: 1px solid rgba(167,139,250,0.2); }
+  .table-card-body { padding: 10px 14px; background: var(--code-bg); }
+  .field-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .field-row:last-child { border-bottom: none; }
+  .field-name { color: var(--text); }
+  .field-type { color: var(--muted); }
+  .field-pk { color: var(--warn); }
+  .field-fk { color: var(--accent3); }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted2);
+  }
+  .code-lang {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(79,158,255,0.1);
+    color: var(--accent3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .code-lang.dax { background: rgba(0,212,170,0.1); color: var(--accent); }
+  .code-lang.sql { background: rgba(255,209,102,0.1); color: var(--warn); }
+  pre {
+    padding: 18px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: #c9d1d9;
+  }
+  .kw { color: #ff7b72; }
+  .fn { color: #79c0ff; }
+  .str { color: #a5d6ff; }
+  .cmt { color: #5a6478; font-style: italic; }
+  .num-lit { color: #f0b429; }
+  .tbl { color: #d2a8ff; }
+  .col { color: #79c0ff; }
+
+  /* STEP LIST */
+  .step-list { list-style: none; }
+  .step-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted2);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-icon {
+    width: 24px; height: 24px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* RELATIONSHIP DIAGRAM */
+  .rel-diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted2);
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .rel-line { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .rel-table { color: var(--accent3); font-weight: 500; }
+  .rel-arrow { color: var(--muted); }
+  .rel-fact { color: var(--accent2); font-weight: 500; }
+  .rel-type { color: var(--muted); font-size: 10px; }
+
+  /* DAX MEASURES TABLE */
+  .measures-list { list-style: none; }
+  .measure-item {
+    background: rgba(0,212,170,0.03);
+    border: 1px solid rgba(0,212,170,0.1);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  .measure-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .measure-desc {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 10px;
+  }
+  .measure-why {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* DASHBOARD BLUEPRINT */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .dash-tile {
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.01);
+    font-size: 12px;
+  }
+  .dash-tile .tile-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .dash-tile .tile-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .dash-tile .tile-visual {
+    font-size: 11px;
+    color: var(--muted2);
+  }
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* TIPS */
+  .tip-box {
+    display: flex; gap: 12px;
+    background: rgba(255,209,102,0.04);
+    border: 1px solid rgba(255,209,102,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--muted2);
+  }
+  .tip-icon { font-size: 16px; flex-shrink: 0; }
+
+  h3.sub { font-size: 15px; font-weight: 700; margin: 20px 0 12px; color: var(--text); }
+  p.body-text { font-size: 14px; color: var(--muted2); line-height: 1.7; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">⚡ Power BI · 8-Hour Sprint</div>
+  <h1>Corporate Finance<br><span>Budget vs Actuals</span> Dashboard</h1>
+  <p class="hero-sub">A real-world financial reporting project covering SQL data modeling, DAX measures, relationship schema design, and an executive-ready dashboard.</p>
+  <div class="hero-pills">
+    <span class="pill pill-green">DAX · 12 Measures</span>
+    <span class="pill pill-yellow">SQL · 5 Tables</span>
+    <span class="pill pill-blue">Star Schema · Relationships</span>
+    <span class="pill pill-orange">Portfolio Dashboard</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TIMELINE -->
+  <div class="timeline-nav">
+    <div class="tblock active">
+      <div class="tblock-num">BLOCK 1</div>
+      <div class="tblock-time">0–1.5 hr</div>
+      <div class="tblock-label">SQL + Data Setup</div>
+    </div>
+    <div class="tblock">
+      <div class="tblock-num">BLOCK 2</div>
+      <div class="tblock-time">1.5–3 hr</div>
+      <div class="tblock-label">Power BI Model</div>
+    </div>
+    <div class="tblock">
+      <div class="tblock-num">BLOCK 3</div>
+      <div class="tblock-time">3–5 hr</div>
+      <div class="tblock-label">DAX Measures</div>
+    </div>
+    <div class="tblock">
+      <div class="tblock-num">BLOCK 4</div>
+      <div class="tblock-time">5–7 hr</div>
+      <div class="tblock-label">Dashboard Build</div>
+    </div>
+    <div class="tblock">
+      <div class="tblock-num">BLOCK 5</div>
+      <div class="tblock-time">7–8 hr</div>
+      <div class="tblock-label">Polish + README</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM STATEMENT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-green">🎯</div>
+      <div class="section-title">The Real Problem You're Solving</div>
+    </div>
+    <div class="section-body">
+      <div class="problem-box">
+        <h3>Business Scenario</h3>
+        <p>A mid-sized company (Nexora Inc.) has allocated annual budgets across 5 departments. Finance managers need to track how actual spending compares to budget at any point in the year — by department, cost category, and month — and flag departments that are over-budget before it's too late.</p>
+      </div>
+      <p class="body-text">This is a <strong>Variance Analysis</strong> problem. It's the #1 Finance Power BI use case in corporate environments. You'll answer questions like:</p>
+      <ul class="step-list" style="margin-top:12px;">
+        <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">?</span>Which departments are over-budget YTD?</li>
+        <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">?</span>What's the budget utilization % by month?</li>
+        <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">?</span>Are we tracking to hit budget by year-end? (Forecast)</li>
+        <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">?</span>Which cost categories are burning the most vs plan?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCK 1: SQL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-yellow">01</div>
+      <div class="section-title">Block 1 — SQL: Build Your 5-Table Data Model</div>
+      <div class="section-meta">⏱ 0 – 1.5 hrs</div>
+    </div>
+    <div class="section-body">
+      <p class="body-text">You'll write SQL to CREATE and POPULATE 5 tables. Use SQL Server, PostgreSQL, or even SQLite. This simulates how a real finance analyst pulls data from an ERP system.</p>
+
+      <h3 class="sub">Table 1 — dim_date (Date Dimension)</h3>
+      <div class="code-block">
+        <div class="code-header"><span>dim_date — calendar spine for all time intelligence</span><span class="code-lang sql">SQL</span></div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">dim_date</span> (
+  date_key     <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,   <span class="cmt">-- YYYYMMDD format e.g. 20240115</span>
+  full_date    <span class="fn">DATE</span>,
+  year         <span class="fn">INT</span>,
+  quarter      <span class="fn">INT</span>,
+  month_num    <span class="fn">INT</span>,
+  month_name   <span class="fn">VARCHAR(20)</span>,
+  week_num     <span class="fn">INT</span>,
+  is_weekend   <span class="fn">BIT</span>
+);
+
+<span class="cmt">-- Populate with a recursive CTE (works in SQL Server / PostgreSQL)</span>
+<span class="kw">WITH</span> <span class="tbl">DateCTE</span> <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="fn">CAST</span>(<span class="str">'2024-01-01'</span> <span class="kw">AS DATE</span>) <span class="kw">AS</span> d
+  <span class="kw">UNION ALL</span>
+  <span class="kw">SELECT</span> <span class="fn">DATEADD</span>(day, <span class="num-lit">1</span>, d) <span class="kw">FROM</span> <span class="tbl">DateCTE</span> <span class="kw">WHERE</span> d &lt; <span class="str">'2024-12-31'</span>
+)
+<span class="kw">INSERT INTO</span> <span class="tbl">dim_date</span>
+<span class="kw">SELECT</span>
+  <span class="fn">CAST</span>(<span class="fn">FORMAT</span>(d, <span class="str">'yyyyMMdd'</span>) <span class="kw">AS INT</span>),
+  d,
+  <span class="fn">YEAR</span>(d),
+  <span class="fn">DATEPART</span>(quarter, d),
+  <span class="fn">MONTH</span>(d),
+  <span class="fn">DATENAME</span>(month, d),
+  <span class="fn">DATEPART</span>(week, d),
+  <span class="kw">CASE WHEN</span> <span class="fn">DATEPART</span>(weekday, d) <span class="kw">IN</span> (<span class="num-lit">1</span>,<span class="num-lit">7</span>) <span class="kw">THEN</span> <span class="num-lit">1</span> <span class="kw">ELSE</span> <span class="num-lit">0</span> <span class="kw">END</span>
+<span class="kw">FROM</span> <span class="tbl">DateCTE</span>
+<span class="kw">OPTION</span> (MAXRECURSION <span class="num-lit">400</span>);</pre>
+      </div>
+
+      <h3 class="sub">Table 2 — dim_department</h3>
+      <div class="code-block">
+        <div class="code-header"><span>dim_department — 5 departments at Nexora Inc.</span><span class="code-lang sql">SQL</span></div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">dim_department</span> (
+  dept_id    <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  dept_name  <span class="fn">VARCHAR(50)</span>,
+  dept_head  <span class="fn">VARCHAR(50)</span>,
+  region     <span class="fn">VARCHAR(30)</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">dim_department</span> <span class="kw">VALUES</span>
+(<span class="num-lit">1</span>, <span class="str">'Engineering'</span>,  <span class="str">'Sarah Chen'</span>,    <span class="str">'North America'</span>),
+(<span class="num-lit">2</span>, <span class="str">'Marketing'</span>,     <span class="str">'James Okafor'</span>,  <span class="str">'North America'</span>),
+(<span class="num-lit">3</span>, <span class="str">'Operations'</span>,    <span class="str">'Priya Sharma'</span>,  <span class="str">'EMEA'</span>),
+(<span class="num-lit">4</span>, <span class="str">'HR'</span>,            <span class="str">'Luca Romano'</span>,   <span class="str">'EMEA'</span>),
+(<span class="num-lit">5</span>, <span class="str">'Sales'</span>,         <span class="str">'Ana Reyes'</span>,     <span class="str">'LATAM'</span>);</pre>
+      </div>
+
+      <h3 class="sub">Table 3 — dim_cost_category</h3>
+      <div class="code-block">
+        <div class="code-header"><span>dim_cost_category — what type of spend</span><span class="code-lang sql">SQL</span></div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">dim_cost_category</span> (
+  category_id    <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  category_name  <span class="fn">VARCHAR(50)</span>,
+  category_group <span class="fn">VARCHAR(30)</span>   <span class="cmt">-- OPEX vs CAPEX</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">dim_cost_category</span> <span class="kw">VALUES</span>
+(<span class="num-lit">1</span>, <span class="str">'Salaries &amp; Benefits'</span>,  <span class="str">'OPEX'</span>),
+(<span class="num-lit">2</span>, <span class="str">'Software &amp; Licenses'</span>,  <span class="str">'OPEX'</span>),
+(<span class="num-lit">3</span>, <span class="str">'Travel &amp; Expenses'</span>,    <span class="str">'OPEX'</span>),
+(<span class="num-lit">4</span>, <span class="str">'Infrastructure'</span>,       <span class="str">'CAPEX'</span>),
+(<span class="num-lit">5</span>, <span class="str">'Marketing Campaigns'</span>,  <span class="str">'OPEX'</span>),
+(<span class="num-lit">6</span>, <span class="str">'Training &amp; Dev'</span>,       <span class="str">'OPEX'</span>);</pre>
+      </div>
+
+      <h3 class="sub">Table 4 — fact_budget (Annual Plan)</h3>
+      <div class="code-block">
+        <div class="code-header"><span>fact_budget — budget allocated per dept + category per month</span><span class="code-lang sql">SQL</span></div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">fact_budget</span> (
+  budget_id    <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  dept_id      <span class="fn">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">dim_department</span>(dept_id),
+  category_id  <span class="fn">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">dim_cost_category</span>(category_id),
+  year         <span class="fn">INT</span>,
+  month_num    <span class="fn">INT</span>,
+  budget_amt   <span class="fn">DECIMAL(12,2)</span>
+);
+
+<span class="cmt">-- Insert 12 months × 5 depts × 6 categories = 360 rows (sample below)</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">fact_budget</span> <span class="kw">VALUES</span>
+(<span class="num-lit">1</span>,  <span class="num-lit">1</span>, <span class="num-lit">1</span>, <span class="num-lit">2024</span>, <span class="num-lit">1</span>, <span class="num-lit">85000</span>),  <span class="cmt">-- Engineering, Salaries, Jan</span>
+(<span class="num-lit">2</span>,  <span class="num-lit">1</span>, <span class="num-lit">2</span>, <span class="num-lit">2024</span>, <span class="num-lit">1</span>, <span class="num-lit">12000</span>),  <span class="cmt">-- Engineering, Software, Jan</span>
+(<span class="num-lit">3</span>,  <span class="num-lit">2</span>, <span class="num-lit">1</span>, <span class="num-lit">2024</span>, <span class="num-lit">1</span>, <span class="num-lit">45000</span>),  <span class="cmt">-- Marketing, Salaries, Jan</span>
+(<span class="num-lit">4</span>,  <span class="num-lit">2</span>, <span class="num-lit">5</span>, <span class="num-lit">2024</span>, <span class="num-lit">1</span>, <span class="num-lit">30000</span>),  <span class="cmt">-- Marketing, Campaigns, Jan</span>
+<span class="cmt">-- ... continue for all months and departments</span>
+<span class="cmt">-- TIP: Use Excel or a Python script to generate all 360 rows quickly</span></pre>
+      </div>
+
+      <h3 class="sub">Table 5 — fact_actuals (Real Spend)</h3>
+      <div class="code-block">
+        <div class="code-header"><span>fact_actuals — actual transactions with date granularity</span><span class="code-lang sql">SQL</span></div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">fact_actuals</span> (
+  actual_id    <span class="fn">INT</span> <span class="kw">PRIMARY KEY</span>,
+  dept_id      <span class="fn">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">dim_department</span>(dept_id),
+  category_id  <span class="fn">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">dim_cost_category</span>(category_id),
+  date_key     <span class="fn">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">dim_date</span>(date_key),
+  actual_amt   <span class="fn">DECIMAL(12,2)</span>,
+  vendor       <span class="fn">VARCHAR(100)</span>,
+  description  <span class="fn">VARCHAR(200)</span>
+);
+
+<span class="cmt">-- Each row = one transaction. Target ~500–800 rows for a good dataset.</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">fact_actuals</span> <span class="kw">VALUES</span>
+(<span class="num-lit">1</span>,  <span class="num-lit">1</span>, <span class="num-lit">1</span>, <span class="num-lit">20240105</span>, <span class="num-lit">42500</span>,  <span class="str">'ADP Payroll'</span>,      <span class="str">'Engineering payroll wk1'</span>),
+(<span class="num-lit">2</span>,  <span class="num-lit">1</span>, <span class="num-lit">2</span>, <span class="num-lit">20240108</span>, <span class="num-lit">4200</span>,   <span class="str">'AWS'</span>,              <span class="str">'Cloud infrastructure'</span>),
+(<span class="num-lit">3</span>,  <span class="num-lit">2</span>, <span class="num-lit">5</span>, <span class="num-lit">20240110</span>, <span class="num-lit">18500</span>,  <span class="str">'Google Ads'</span>,       <span class="str">'Q1 digital campaign'</span>),
+<span class="cmt">-- Add variance: some depts over-budget intentionally for DAX to find!</span>
+(<span class="num-lit">4</span>,  <span class="num-lit">2</span>, <span class="num-lit">5</span>, <span class="num-lit">20240115</span>, <span class="num-lit">22000</span>,  <span class="str">'Meta Ads'</span>,         <span class="str">'Social media burst'</span>),
+<span class="cmt">-- ... generate remaining rows</span></pre>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span><strong>Data Generation Tip:</strong> Don't manually write 800 rows. Use Python (<code>pandas + faker</code>) or ask me to generate a full CSV dataset. Build in intentional over-budget months for Engineering (month 4) and Marketing (months 6–8) — your DAX will catch these.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: RELATIONSHIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-blue">02</div>
+      <div class="section-title">Block 2 — Power BI: Relationship Schema (Star Schema)</div>
+      <div class="section-meta">⏱ 1.5 – 3 hrs</div>
+    </div>
+    <div class="section-body">
+      <p class="body-text">Import all 5 tables. Then build this <strong>Star Schema</strong> in Model View. This is the most critical step — bad relationships = wrong DAX results.</p>
+
+      <h3 class="sub">Schema Overview</h3>
+      <div class="schema-grid">
+        <div class="table-card">
+          <div class="table-card-header fact-header">⚡ fact_actuals</div>
+          <div class="table-card-body">
+            <div class="field-row"><span class="field-name field-pk">actual_id 🔑</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name field-fk">dept_id 🔗</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name field-fk">category_id 🔗</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name field-fk">date_key 🔗</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">actual_amt</span><span class="field-type">DECIMAL</span></div>
+            <div class="field-row"><span class="field-name">vendor</span><span class="field-type">VARCHAR</span></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header fact-header">⚡ fact_budget</div>
+          <div class="table-card-body">
+            <div class="field-row"><span class="field-name field-pk">budget_id 🔑</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name field-fk">dept_id 🔗</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name field-fk">category_id 🔗</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">year</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">month_num</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">budget_amt</span><span class="field-type">DECIMAL</span></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header dim-header">📐 dim_department</div>
+          <div class="table-card-body">
+            <div class="field-row"><span class="field-name field-pk">dept_id 🔑</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">dept_name</span><span class="field-type">VARCHAR</span></div>
+            <div class="field-row"><span class="field-name">dept_head</span><span class="field-type">VARCHAR</span></div>
+            <div class="field-row"><span class="field-name">region</span><span class="field-type">VARCHAR</span></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header dim-header">📐 dim_cost_category</div>
+          <div class="table-card-body">
+            <div class="field-row"><span class="field-name field-pk">category_id 🔑</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">category_name</span><span class="field-type">VARCHAR</span></div>
+            <div class="field-row"><span class="field-name">category_group</span><span class="field-type">VARCHAR</span></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header dim-header">📐 dim_date</div>
+          <div class="table-card-body">
+            <div class="field-row"><span class="field-name field-pk">date_key 🔑</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">full_date</span><span class="field-type">DATE</span></div>
+            <div class="field-row"><span class="field-name">year</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">month_num</span><span class="field-type">INT</span></div>
+            <div class="field-row"><span class="field-name">quarter</span><span class="field-type">INT</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Relationships to Create in Model View</h3>
+      <div class="rel-diagram">
+        <div class="rel-line"><span class="rel-table">dim_department</span><span class="rel-arrow">&nbsp;──(1)──────────(*)──&gt;&nbsp;</span><span class="rel-fact">fact_actuals</span><span class="rel-type">&nbsp;&nbsp;on dept_id · Single direction ✓</span></div>
+        <div class="rel-line"><span class="rel-table">dim_department</span><span class="rel-arrow">&nbsp;──(1)──────────(*)──&gt;&nbsp;</span><span class="rel-fact">fact_budget</span><span class="rel-type">&nbsp;&nbsp;&nbsp;on dept_id · Single direction ✓</span></div>
+        <div class="rel-line"><span class="rel-table">dim_cost_category</span><span class="rel-arrow">&nbsp;──(1)──────(*)──&gt;&nbsp;</span><span class="rel-fact">fact_actuals</span><span class="rel-type">&nbsp;&nbsp;on category_id · Single direction ✓</span></div>
+        <div class="rel-line"><span class="rel-table">dim_cost_category</span><span class="rel-arrow">&nbsp;──(1)──────(*)──&gt;&nbsp;</span><span class="rel-fact">fact_budget</span><span class="rel-type">&nbsp;&nbsp;&nbsp;on category_id · Single direction ✓</span></div>
+        <div class="rel-line"><span class="rel-table">dim_date</span><span class="rel-arrow">&nbsp;──────────(1)──────────(*)──&gt;&nbsp;</span><span class="rel-fact">fact_actuals</span><span class="rel-type">&nbsp;&nbsp;on date_key · Single direction ✓</span></div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">⚠️</span>
+        <span><strong>Critical:</strong> dim_date does NOT link to fact_budget directly (budget only has month_num, not a date_key). You'll handle this in DAX using FILTER() on year/month. This is a real-world pattern — budgets are set at month level, not day level.</span>
+      </div>
+
+      <h3 class="sub">Power Query Transformations to Apply</h3>
+      <ul class="step-list">
+        <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">M</span>In fact_actuals: convert date_key (INT) to a proper Date column using <code>Date.FromText(Text.From([date_key]))</code></li>
+        <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">M</span>In dim_date: mark as a Date Table (Table Tools → Mark as date table → select full_date)</li>
+        <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">M</span>Rename all columns to be human-readable (no underscores in final names)</li>
+        <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">M</span>Set correct data types: decimals for amounts, whole number for keys</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCK 3: DAX -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-green">03</div>
+      <div class="section-title">Block 3 — DAX: 12 Measures That Tell the Story</div>
+      <div class="section-meta">⏱ 3 – 5 hrs</div>
+    </div>
+    <div class="section-body">
+      <p class="body-text">Create a dedicated <strong>_Measures table</strong> (empty table, just for organization). Group measures into 3 tiers of complexity.</p>
+
+      <!-- TIER 1 -->
+      <h3 class="sub">🟢 Tier 1 — Foundation Measures</h3>
+
+      <div class="code-block">
+        <div class="code-header"><span>Total Actuals</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Total Actuals</span> =
+<span class="fn">SUM</span>( <span class="tbl">fact_actuals</span>[actual_amt] )</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Total Budget — links dim_date filter to fact_budget via MONTH/YEAR</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Total Budget</span> =
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUM</span>( <span class="tbl">fact_budget</span>[budget_amt] ),
+    <span class="fn">FILTER</span>(
+        <span class="tbl">fact_budget</span>,
+        <span class="tbl">fact_budget</span>[month_num] = <span class="fn">MONTH</span>( <span class="fn">MAX</span>( <span class="tbl">dim_date</span>[full_date] ) )
+        &&
+        <span class="tbl">fact_budget</span>[year] = <span class="fn">YEAR</span>( <span class="fn">MAX</span>( <span class="tbl">dim_date</span>[full_date] ) )
+    )
+)
+
+<span class="cmt">-- ⚠️ NOTE: This works for single-month context.
+-- For YTD, you need the SUMX version below.</span></pre>
+      </div>
+
+      <!-- TIER 2 -->
+      <h3 class="sub">🟡 Tier 2 — Variance & Performance Measures</h3>
+
+      <div class="code-block">
+        <div class="code-header"><span>Variance Amount (Actuals - Budget)</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Variance Amt</span> =
+[<span class="tbl">Total Actuals</span>] - [<span class="tbl">Total Budget</span>]
+
+<span class="cmt">-- Positive = OVER budget (bad) · Negative = UNDER budget (good)</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Variance % — use DIVIDE() to handle zero-budget departments</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Variance %</span> =
+<span class="fn">DIVIDE</span>(
+    [<span class="tbl">Variance Amt</span>],
+    [<span class="tbl">Total Budget</span>],
+    <span class="num-lit">0</span>   <span class="cmt">-- returns 0 if budget is blank/zero, prevents division error</span>
+)</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Budget Utilization % — how much of budget has been spent</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Budget Utilization %</span> =
+<span class="fn">DIVIDE</span>(
+    [<span class="tbl">Total Actuals</span>],
+    [<span class="tbl">Total Budget</span>],
+    <span class="num-lit">0</span>
+)</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Over Budget Flag — returns 1 if dept is over budget (use in conditional formatting)</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Is Over Budget</span> =
+<span class="kw">IF</span>( [<span class="tbl">Variance Amt</span>] &gt; <span class="num-lit">0</span>, <span class="num-lit">1</span>, <span class="num-lit">0</span> )</pre>
+      </div>
+
+      <!-- TIER 3 -->
+      <h3 class="sub">🔴 Tier 3 — Time Intelligence & Forecasting (Advanced DAX)</h3>
+
+      <div class="code-block">
+        <div class="code-header"><span>YTD Actuals — cumulative spend from Jan 1 to selected date</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">YTD Actuals</span> =
+<span class="fn">CALCULATE</span>(
+    [<span class="tbl">Total Actuals</span>],
+    <span class="fn">DATESYTD</span>( <span class="tbl">dim_date</span>[full_date] )
+)</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>YTD Budget — cumulative budget from Jan through current month</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">YTD Budget</span> =
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUMX</span>(
+        <span class="fn">FILTER</span>(
+            <span class="tbl">fact_budget</span>,
+            <span class="tbl">fact_budget</span>[month_num] &lt;= <span class="fn">MONTH</span>( <span class="fn">MAX</span>(<span class="tbl">dim_date</span>[full_date]) )
+            &&
+            <span class="tbl">fact_budget</span>[year] = <span class="fn">YEAR</span>( <span class="fn">MAX</span>(<span class="tbl">dim_date</span>[full_date]) )
+        ),
+        <span class="tbl">fact_budget</span>[budget_amt]
+    )
+)
+
+<span class="cmt">-- Uses SUMX + FILTER because fact_budget has no date key relationship</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>MOM Change % — Month-over-Month actual spend change</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">MOM Change %</span> =
+<span class="kw">VAR</span> CurrentMonth = [<span class="tbl">Total Actuals</span>]
+<span class="kw">VAR</span> PrevMonth =
+    <span class="fn">CALCULATE</span>(
+        [<span class="tbl">Total Actuals</span>],
+        <span class="fn">DATEADD</span>( <span class="tbl">dim_date</span>[full_date], -<span class="num-lit">1</span>, <span class="fn">MONTH</span> )
+    )
+<span class="kw">RETURN</span>
+    <span class="fn">DIVIDE</span>( CurrentMonth - PrevMonth, PrevMonth, <span class="num-lit">0</span> )</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Full-Year Forecast — projects year-end spend based on current run rate</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Full Year Forecast</span> =
+<span class="kw">VAR</span> MonthsElapsed =
+    <span class="fn">CALCULATE</span>(
+        <span class="fn">DISTINCTCOUNT</span>( <span class="tbl">dim_date</span>[month_num] ),
+        <span class="fn">DATESYTD</span>( <span class="tbl">dim_date</span>[full_date] )
+    )
+<span class="kw">VAR</span> MonthlyRunRate =
+    <span class="fn">DIVIDE</span>( [<span class="tbl">YTD Actuals</span>], MonthsElapsed, <span class="num-lit">0</span> )
+<span class="kw">RETURN</span>
+    <span class="fn">IF</span>(
+        MonthsElapsed > <span class="num-lit">0</span>,
+        MonthlyRunRate * <span class="num-lit">12</span>,
+        <span class="fn">BLANK</span>()
+    )
+
+<span class="cmt">-- This is a talking point in interviews: "I built a run-rate forecast model"</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Forecast vs Annual Budget Gap</span><span class="code-lang dax">DAX</span></div>
+        <pre><span class="tbl">Forecast Gap</span> =
+<span class="kw">VAR</span> AnnualBudget =
+    <span class="fn">CALCULATE</span>(
+        <span class="fn">SUM</span>( <span class="tbl">fact_budget</span>[budget_amt] ),
+        <span class="fn">ALL</span>( <span class="tbl">dim_date</span> )
+    )
+<span class="kw">RETURN</span>
+    [<span class="tbl">Full Year Forecast</span>] - AnnualBudget
+
+<span class="cmt">-- Positive = on track to overspend annual budget 🔴</span>
+<span class="cmt">-- Negative = on track to underspend 🟢</span></pre>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span><strong>DAX Interview Tip:</strong> The SUMX + FILTER pattern for bridging fact_budget (no date key) with dim_date is a real-world problem. Being able to explain <em>why</em> you used it — because budget is at month granularity, not day — will impress any interviewer.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 4: DASHBOARD -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-orange">04</div>
+      <div class="section-title">Block 4 — Dashboard Blueprint</div>
+      <div class="section-meta">⏱ 5 – 7 hrs</div>
+    </div>
+    <div class="section-body">
+      <p class="body-text">Build 2 report pages. Use a dark navy theme (<code>#0D1B2A</code> background) with a clean sans-serif font. This color palette reads as "executive finance" — professional and portfolio-ready.</p>
+
+      <h3 class="sub">Page 1 — Executive Summary</h3>
+      <div class="dashboard-grid">
+        <div class="dash-tile">
+          <div class="tile-label">KPI Card</div>
+          <div class="tile-name">YTD Actuals</div>
+          <div class="tile-visual">Card visual · Green if under budget</div>
+        </div>
+        <div class="dash-tile">
+          <div class="tile-label">KPI Card</div>
+          <div class="tile-name">YTD Budget</div>
+          <div class="tile-visual">Card visual · neutral color</div>
+        </div>
+        <div class="dash-tile">
+          <div class="tile-label">KPI Card</div>
+          <div class="tile-name">Variance %</div>
+          <div class="tile-visual">Card visual · Red if positive</div>
+        </div>
+        <div class="dash-tile span2">
+          <div class="tile-label">Line Chart</div>
+          <div class="tile-name">Actuals vs Budget by Month</div>
+          <div class="tile-visual">X: Month · Y: $ Amount · 2 lines · shade area between</div>
+        </div>
+        <div class="dash-tile">
+          <div class="tile-label">Gauge</div>
+          <div class="tile-name">Budget Utilization %</div>
+          <div class="tile-visual">0–100% · Red zone > 95%</div>
+        </div>
+        <div class="dash-tile span2">
+          <div class="tile-label">Clustered Bar Chart</div>
+          <div class="tile-name">Variance by Department</div>
+          <div class="tile-visual">Red bars = over budget · conditional formatting on bar color</div>
+        </div>
+        <div class="dash-tile">
+          <div class="tile-label">Donut Chart</div>
+          <div class="tile-name">Spend by Cost Category</div>
+          <div class="tile-visual">6 categories · OPEX vs CAPEX color coding</div>
+        </div>
+        <div class="dash-tile span3">
+          <div class="tile-label">Slicer Row</div>
+          <div class="tile-name">Filters: Year · Quarter · Department · Region</div>
+          <div class="tile-visual">Horizontal tile slicers across top of page</div>
+        </div>
+      </div>
+
+      <h3 class="sub">Page 2 — Drill-Down Analysis</h3>
+      <div class="dashboard-grid">
+        <div class="dash-tile span3">
+          <div class="tile-label">Matrix Table</div>
+          <div class="tile-name">Dept × Month: Budget, Actuals, Variance, Variance %</div>
+          <div class="tile-visual">Conditional formatting: red = over budget · green = under · heatmap on Variance %</div>
+        </div>
+        <div class="dash-tile span2">
+          <div class="tile-label">Line + Column Combo</div>
+          <div class="tile-name">Monthly Actuals (column) + Forecast (line)</div>
+          <div class="tile-visual">Shows run-rate projection to year-end</div>
+        </div>
+        <div class="dash-tile">
+          <div class="tile-label">KPI Card</div>
+          <div class="tile-name">Full Year Forecast Gap</div>
+          <div class="tile-visual">Red if Forecast &gt; Budget</div>
+        </div>
+        <div class="dash-tile span3">
+          <div class="tile-label">Scatter Chart</div>
+          <div class="tile-name">Budget vs Actuals per Department (bubble size = Variance)</div>
+          <div class="tile-visual">Above diagonal line = over budget · great for portfolio showcase</div>
+        </div>
+      </div>
+
+      <h3 class="sub">Conditional Formatting Rules</h3>
+      <ul class="step-list">
+        <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">🎨</span>Matrix cells: Background color rules → Variance % > 5% = red, -5% to 5% = yellow, &lt; -5% = green</li>
+        <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">🎨</span>Department bar chart: Use <code>[Is Over Budget]</code> measure as color rule field</li>
+        <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">🎨</span>KPI cards: Use "Callout value" field with [Variance Amt] for sparkline-style context</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCK 5: POLISH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-purple">05</div>
+      <div class="section-title">Block 5 — Polish, Portfolio README & Publish</div>
+      <div class="section-meta">⏱ 7 – 8 hrs</div>
+    </div>
+    <div class="section-body">
+      <ul class="step-list">
+        <li><span class="step-icon" style="background:rgba(167,139,250,0.1);color:#a78bfa;">1</span><strong>Bookmark "Executive View"</strong> — hide all slicers, show only KPIs + trend chart. Add a toggle button to switch views. This is a premium portfolio move.</li>
+        <li><span class="step-icon" style="background:rgba(167,139,250,0.1);color:#a78bfa;">2</span><strong>Add tooltips</strong> — custom tooltip page showing department details when hovering bar chart. Advanced feature that 80% of Power BI users don't use.</li>
+        <li><span class="step-icon" style="background:rgba(167,139,250,0.1);color:#a78bfa;">3</span><strong>Write a README</strong> on GitHub: Problem statement → Data Model diagram (screenshot) → DAX highlights → Dashboard screenshots. This is your portfolio piece.</li>
+        <li><span class="step-icon" style="background:rgba(167,139,250,0.1);color:#a78bfa;">4</span><strong>Publish to Power BI Service</strong> (free account) → share a public link. Hiring managers can click and interact with it — this sets you apart from PDF screenshots.</li>
+        <li><span class="step-icon" style="background:rgba(167,139,250,0.1);color:#a78bfa;">5</span><strong>Record a 2-minute Loom walkthrough</strong> — "I'll walk you through the DAX logic and the schema design." Attach to your LinkedIn or CV.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT YOU PRACTICED -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-green">✅</div>
+      <div class="section-title">What You'll Have Practiced After 8 Hours</div>
+    </div>
+    <div class="section-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <h3 class="sub" style="color:var(--accent);">SQL Skills</h3>
+          <ul class="step-list">
+            <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">✓</span>CREATE TABLE with FK constraints</li>
+            <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">✓</span>Recursive CTEs for date generation</li>
+            <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">✓</span>Fact vs Dimension table design</li>
+            <li><span class="step-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);">✓</span>Referential integrity with foreign keys</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub" style="color:var(--accent3);">Power BI Modeling</h3>
+          <ul class="step-list">
+            <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">✓</span>Star schema with 2 fact tables</li>
+            <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">✓</span>Date table marking + time intelligence</li>
+            <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">✓</span>Power Query M transformations</li>
+            <li><span class="step-icon" style="background:rgba(79,158,255,0.1);color:var(--accent3);">✓</span>Inactive relationship patterns</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub" style="color:var(--warn);">DAX Patterns</h3>
+          <ul class="step-list">
+            <li><span class="step-icon" style="background:rgba(255,209,102,0.1);color:var(--warn);">✓</span>CALCULATE + FILTER pattern</li>
+            <li><span class="step-icon" style="background:rgba(255,209,102,0.1);color:var(--warn);">✓</span>DATESYTD time intelligence</li>
+            <li><span class="step-icon" style="background:rgba(255,209,102,0.1);color:var(--warn);">✓</span>VAR / RETURN for readable DAX</li>
+            <li><span class="step-icon" style="background:rgba(255,209,102,0.1);color:var(--warn);">✓</span>Run-rate forecasting logic</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub" style="color:var(--accent2);">Dashboard Design</h3>
+          <ul class="step-list">
+            <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">✓</span>Conditional formatting rules</li>
+            <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">✓</span>Bookmarks + toggle buttons</li>
+            <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">✓</span>Custom tooltip pages</li>
+            <li><span class="step-icon" style="background:rgba(255,107,53,0.1);color:var(--accent2);">✓</span>Executive-ready visual design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:40px 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);">
+    Nexora Inc. Budget vs Actuals · Power BI Portfolio Project · 2024<br>
+    <span style="color:var(--accent);">Start with Block 1 → come back here whenever you need reference</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,634 @@
+actual_id,dept_id,category_id,date_key,actual_amt,vendor,description
+1,1,1,20240105,3326.81,Gusto,Benefits administration
+2,1,1,20240108,21843.57,Gusto,Benefits administration
+3,1,1,20240124,50290.24,Gusto,Benefits administration
+4,1,2,20240131,821.43,Zoom,Monthly subscription
+5,1,2,20240102,10095.51,Zoom,Annual license renewal
+6,1,3,20240112,463.09,Expensify,Conference attendance
+7,1,3,20240116,3170.53,Delta Airlines,Client visit
+8,1,4,20240118,5783.53,CDW,Data center upgrade
+9,1,4,20240105,1630.15,Cisco Hardware,Server hardware
+10,1,6,20240118,2928.58,Coursera Business,Employee training program
+11,1,1,20240212,32820.65,ADP Payroll,Payroll processing fee
+12,1,1,20240206,29549.07,ADP Payroll,Payroll processing fee
+13,1,1,20240222,17347.56,ADP Payroll,Monthly payroll run
+14,1,2,20240212,3988.85,AWS,Monthly subscription
+15,1,2,20240209,5371.7,GitHub,Annual license renewal
+16,1,2,20240213,2047.29,GitHub,Monthly subscription
+17,1,3,20240226,2381.53,Expensify,Conference attendance
+18,1,3,20240206,1123.2,Delta Airlines,Conference attendance
+19,1,4,20240228,279.4,Dell Technologies,Network equipment
+20,1,4,20240215,7023.76,CDW,Network equipment
+21,1,6,20240219,2932.43,Coursera Business,Leadership workshop
+22,1,1,20240311,31903.81,Gusto,Payroll processing fee
+23,1,1,20240305,6135.76,Gusto,Benefits administration
+24,1,1,20240328,20968.17,Rippling,Payroll processing fee
+25,1,1,20240306,14156.48,Gusto,Benefits administration
+26,1,2,20240307,3197.12,Slack,Monthly subscription
+27,1,2,20240319,1154.31,Datadog,SaaS tooling
+28,1,2,20240308,64.8,Zoom,SaaS tooling
+29,1,2,20240314,6397.45,Zoom,Annual license renewal
+30,1,3,20240320,1094.17,Uber Business,Conference attendance
+31,1,3,20240321,2719.41,Delta Airlines,Sales trip
+32,1,4,20240305,7214.3,CDW,Network equipment
+33,1,6,20240312,259.49,Udemy Business,Leadership workshop
+34,1,6,20240312,2519.16,Coursera Business,Employee training program
+35,1,1,20240426,102034.17,Gusto,Monthly payroll run
+36,1,1,20240418,1665.83,Rippling,Benefits administration
+37,1,2,20240401,2160.44,Slack,Monthly subscription
+38,1,2,20240410,3461.0,Datadog,Monthly subscription
+39,1,2,20240423,229.47,AWS,Annual license renewal
+40,1,2,20240424,8789.08,AWS,Monthly subscription
+41,1,3,20240424,3257.78,Uber Business,Conference attendance
+42,1,3,20240426,1622.22,Uber Business,Sales trip
+43,1,4,20240410,4392.68,Dell Technologies,Data center upgrade
+44,1,4,20240423,5367.32,CDW,Network equipment
+45,1,6,20240412,283.59,Udemy Business,Employee training program
+46,1,6,20240415,3376.41,LinkedIn Learning,Skills development course
+47,1,1,20240531,16372.35,Rippling,Monthly payroll run
+48,1,1,20240509,54423.5,Gusto,Monthly payroll run
+49,1,2,20240517,661.42,Datadog,SaaS tooling
+50,1,2,20240501,4287.9,Slack,SaaS tooling
+51,1,2,20240522,3898.14,GitHub,Monthly subscription
+52,1,2,20240514,1775.13,Slack,Annual license renewal
+53,1,3,20240522,3624.46,Marriott,Client visit
+54,1,4,20240517,7117.87,CDW,Network equipment
+55,1,6,20240521,2017.56,LinkedIn Learning,Employee training program
+56,1,6,20240524,768.43,Udemy Business,Employee training program
+57,1,1,20240621,2107.18,ADP Payroll,Monthly payroll run
+58,1,1,20240613,8443.42,Gusto,Payroll processing fee
+59,1,1,20240611,39423.02,Gusto,Payroll processing fee
+60,1,1,20240617,27776.12,Gusto,Payroll processing fee
+61,1,2,20240603,924.22,Zoom,SaaS tooling
+62,1,2,20240604,1922.38,Microsoft 365,Annual license renewal
+63,1,2,20240605,8437.26,AWS,SaaS tooling
+64,1,3,20240611,3762.71,Delta Airlines,Team offsite travel
+65,1,4,20240627,4596.06,Dell Technologies,Server hardware
+66,1,4,20240613,2269.28,Cisco Hardware,Network equipment
+67,1,6,20240610,2750.83,Coursera Business,Skills development course
+68,1,1,20240717,44664.62,Rippling,Payroll processing fee
+69,1,1,20240709,25771.07,Rippling,Monthly payroll run
+70,1,1,20240731,7134.42,ADP Payroll,Benefits administration
+71,1,2,20240704,6025.52,AWS,SaaS tooling
+72,1,2,20240716,2507.72,Slack,SaaS tooling
+73,1,2,20240730,1502.4,AWS,Annual license renewal
+74,1,3,20240718,45.6,Expensify,Sales trip
+75,1,3,20240718,3558.22,Uber Business,Conference attendance
+76,1,4,20240723,1314.92,Dell Technologies,Data center upgrade
+77,1,4,20240726,6150.43,Dell Technologies,Data center upgrade
+78,1,6,20240710,864.79,Udemy Business,Employee training program
+79,1,6,20240719,1818.35,Udemy Business,Employee training program
+80,1,1,20240808,2222.81,ADP Payroll,Payroll processing fee
+81,1,1,20240816,27129.89,Gusto,Payroll processing fee
+82,1,1,20240813,36553.55,Rippling,Benefits administration
+83,1,1,20240813,11543.7,ADP Payroll,Benefits administration
+84,1,2,20240820,927.35,Zoom,Annual license renewal
+85,1,2,20240812,9904.57,Slack,SaaS tooling
+86,1,3,20240801,1655.28,Marriott,Team offsite travel
+87,1,3,20240812,2038.1,Delta Airlines,Sales trip
+88,1,4,20240823,3290.08,Dell Technologies,Network equipment
+89,1,4,20240826,3661.86,Dell Technologies,Network equipment
+90,1,6,20240812,857.74,LinkedIn Learning,Employee training program
+91,1,6,20240809,1939.63,Coursera Business,Skills development course
+92,1,1,20240926,14775.55,Rippling,Benefits administration
+93,1,1,20240913,2492.64,ADP Payroll,Monthly payroll run
+94,1,1,20240913,21372.41,Gusto,Monthly payroll run
+95,1,1,20240909,41162.59,ADP Payroll,Payroll processing fee
+96,1,2,20240903,3072.12,GitHub,SaaS tooling
+97,1,2,20240906,8127.27,Slack,SaaS tooling
+98,1,3,20240926,3345.66,Uber Business,Conference attendance
+99,1,4,20240903,1322.4,Dell Technologies,Network equipment
+100,1,4,20240905,5850.36,Dell Technologies,Server hardware
+101,1,6,20240906,2696.04,LinkedIn Learning,Employee training program
+102,1,1,20241004,82105.7,Gusto,Benefits administration
+103,1,1,20241028,502.41,Rippling,Benefits administration
+104,1,2,20241025,3054.8,GitHub,Annual license renewal
+105,1,2,20241025,852.94,AWS,SaaS tooling
+106,1,2,20241028,5425.61,AWS,SaaS tooling
+107,1,2,20241009,939.96,Microsoft 365,SaaS tooling
+108,1,3,20241008,3449.37,Delta Airlines,Client visit
+109,1,4,20241001,7266.55,Dell Technologies,Network equipment
+110,1,6,20241010,812.88,LinkedIn Learning,Skills development course
+111,1,6,20241014,1978.02,Udemy Business,Leadership workshop
+112,1,1,20241129,65290.99,Rippling,Benefits administration
+113,1,1,20241111,5377.06,ADP Payroll,Payroll processing fee
+114,1,2,20241104,1548.32,GitHub,Monthly subscription
+115,1,2,20241128,73.51,Zoom,SaaS tooling
+116,1,2,20241114,1269.73,AWS,Annual license renewal
+117,1,2,20241121,7994.0,GitHub,SaaS tooling
+118,1,3,20241122,1865.67,Expensify,Sales trip
+119,1,3,20241128,1862.15,Uber Business,Team offsite travel
+120,1,4,20241112,193.99,CDW,Data center upgrade
+121,1,4,20241127,7306.21,CDW,Server hardware
+122,1,6,20241108,2854.28,LinkedIn Learning,Skills development course
+123,1,1,20241230,14257.88,ADP Payroll,Payroll processing fee
+124,1,1,20241223,31725.92,Gusto,Payroll processing fee
+125,1,1,20241216,32576.72,Rippling,Payroll processing fee
+126,1,2,20241223,3311.5,Datadog,Annual license renewal
+127,1,2,20241218,6729.33,AWS,SaaS tooling
+128,1,3,20241205,901.34,Expensify,Sales trip
+129,1,3,20241231,2669.75,Uber Business,Sales trip
+130,1,4,20241223,4127.68,Dell Technologies,Data center upgrade
+131,1,4,20241203,2501.7,Dell Technologies,Server hardware
+132,1,6,20241223,1193.26,Coursera Business,Employee training program
+133,1,6,20241230,1530.36,Coursera Business,Leadership workshop
+134,2,1,20240103,23140.99,ADP Payroll,Monthly payroll run
+135,2,1,20240119,59.34,Rippling,Monthly payroll run
+136,2,1,20240105,18810.11,Rippling,Payroll processing fee
+137,2,2,20240122,1440.42,Microsoft 365,Annual license renewal
+138,2,2,20240119,2026.37,Microsoft 365,SaaS tooling
+139,2,3,20240103,5288.24,Uber Business,Conference attendance
+140,2,5,20240125,67.29,HubSpot,Performance marketing
+141,2,5,20240105,6941.02,Salesforce,Brand awareness push
+142,2,5,20240122,12037.02,LinkedIn Ads,Brand awareness push
+143,2,5,20240124,7186.07,HubSpot,Performance marketing
+144,2,6,20240131,1552.86,LinkedIn Learning,Employee training program
+145,2,6,20240117,232.85,Udemy Business,Employee training program
+146,2,1,20240229,14187.24,Gusto,Monthly payroll run
+147,2,1,20240202,3414.23,Rippling,Monthly payroll run
+148,2,1,20240227,16391.17,ADP Payroll,Payroll processing fee
+149,2,1,20240221,3221.63,Rippling,Monthly payroll run
+150,2,2,20240207,3862.68,Datadog,Annual license renewal
+151,2,3,20240222,5851.16,Marriott,Conference attendance
+152,2,5,20240226,17930.06,LinkedIn Ads,Brand awareness push
+153,2,5,20240229,5571.54,HubSpot,Performance marketing
+154,2,5,20240226,4090.04,Salesforce,Digital campaign Q1
+155,2,6,20240205,1657.62,Coursera Business,Skills development course
+156,2,6,20240229,4.28,Coursera Business,Leadership workshop
+157,2,1,20240304,1160.63,Gusto,Payroll processing fee
+158,2,1,20240318,10846.31,ADP Payroll,Payroll processing fee
+159,2,1,20240312,998.7,Gusto,Benefits administration
+160,2,1,20240327,27088.85,ADP Payroll,Benefits administration
+161,2,2,20240328,3388.79,Zoom,Annual license renewal
+162,2,3,20240307,5089.76,Uber Business,Client visit
+163,2,3,20240329,486.05,Uber Business,Conference attendance
+164,2,5,20240321,23214.82,Salesforce,Brand awareness push
+165,2,5,20240308,2610.74,HubSpot,Digital campaign Q1
+166,2,6,20240320,1241.12,Udemy Business,Leadership workshop
+167,2,6,20240321,701.35,Coursera Business,Skills development course
+168,2,1,20240416,4702.93,Gusto,Benefits administration
+169,2,1,20240412,12113.52,Rippling,Monthly payroll run
+170,2,1,20240417,27279.04,ADP Payroll,Payroll processing fee
+171,2,2,20240426,3642.19,Slack,SaaS tooling
+172,2,3,20240410,4436.87,Delta Airlines,Conference attendance
+173,2,3,20240429,1282.66,Marriott,Client visit
+174,2,5,20240404,3809.75,Google Ads,Performance marketing
+175,2,5,20240412,15154.29,Google Ads,Brand awareness push
+176,2,5,20240425,2412.53,Meta Ads,Brand awareness push
+177,2,5,20240403,6476.7,LinkedIn Ads,Brand awareness push
+178,2,6,20240409,1879.19,LinkedIn Learning,Employee training program
+179,2,1,20240508,22938.41,Gusto,Payroll processing fee
+180,2,1,20240514,16533.84,Gusto,Benefits administration
+181,2,1,20240506,3738.27,ADP Payroll,Payroll processing fee
+182,2,2,20240530,3370.08,Datadog,SaaS tooling
+183,2,3,20240517,529.24,Marriott,Team offsite travel
+184,2,3,20240524,5331.5,Uber Business,Team offsite travel
+185,2,5,20240516,15414.39,Meta Ads,Digital campaign Q2
+186,2,5,20240522,2314.71,Salesforce,Digital campaign Q2
+187,2,5,20240524,3957.4,Salesforce,Brand awareness push
+188,2,5,20240510,4682.72,Google Ads,Performance marketing
+189,2,6,20240514,1676.3,Udemy Business,Leadership workshop
+190,2,6,20240506,167.03,Coursera Business,Employee training program
+191,2,1,20240612,6793.05,ADP Payroll,Benefits administration
+192,2,1,20240619,51468.7,Gusto,Payroll processing fee
+193,2,1,20240626,238.25,Rippling,Payroll processing fee
+194,2,2,20240620,5200.0,AWS,SaaS tooling
+195,2,3,20240613,7324.61,Marriott,Team offsite travel
+196,2,3,20240611,475.39,Uber Business,Sales trip
+197,2,5,20240626,3874.83,LinkedIn Ads,Performance marketing
+198,2,5,20240604,22866.7,LinkedIn Ads,Brand awareness push
+199,2,5,20240611,12258.47,HubSpot,Digital campaign Q2
+200,2,6,20240628,2600.0,Coursera Business,Employee training program
+201,2,1,20240725,60070.87,ADP Payroll,Monthly payroll run
+202,2,1,20240724,679.13,Rippling,Monthly payroll run
+203,2,2,20240715,5400.0,Zoom,Monthly subscription
+204,2,3,20240705,8100.0,Delta Airlines,Conference attendance
+205,2,5,20240716,5338.03,Salesforce,Digital campaign Q3
+206,2,5,20240715,35161.97,Meta Ads,Digital campaign Q3
+207,2,6,20240718,2700.0,Coursera Business,Leadership workshop
+208,2,1,20240827,20853.44,Gusto,Monthly payroll run
+209,2,1,20240823,4967.21,Rippling,Monthly payroll run
+210,2,1,20240802,31779.35,Rippling,Benefits administration
+211,2,2,20240801,3293.9,Slack,Monthly subscription
+212,2,2,20240819,1826.1,Datadog,Annual license renewal
+213,2,3,20240805,564.41,Delta Airlines,Conference attendance
+214,2,3,20240805,7115.59,Marriott,Client visit
+215,2,5,20240823,12487.12,HubSpot,Brand awareness push
+216,2,5,20240823,8569.77,HubSpot,Performance marketing
+217,2,5,20240806,17136.82,Google Ads,Performance marketing
+218,2,5,20240829,206.29,Salesforce,Performance marketing
+219,2,6,20240820,2560.0,Coursera Business,Skills development course
+220,2,1,20240916,15901.14,Gusto,Payroll processing fee
+221,2,1,20240912,13195.41,ADP Payroll,Payroll processing fee
+222,2,1,20240923,10782.91,ADP Payroll,Monthly payroll run
+223,2,2,20240919,3812.33,Datadog,Monthly subscription
+224,2,3,20240925,5629.24,Marriott,Team offsite travel
+225,2,5,20240919,9835.71,Google Ads,Performance marketing
+226,2,5,20240913,8671.45,LinkedIn Ads,Performance marketing
+227,2,5,20240917,9308.91,Salesforce,Digital campaign Q3
+228,2,6,20240923,1802.37,Coursera Business,Employee training program
+229,2,1,20241018,14489.56,Rippling,Benefits administration
+230,2,1,20241028,8141.94,Rippling,Benefits administration
+231,2,1,20241024,7431.05,Rippling,Monthly payroll run
+232,2,1,20241030,9358.28,Gusto,Benefits administration
+233,2,2,20241014,2317.87,GitHub,Annual license renewal
+234,2,2,20241001,980.66,Microsoft 365,Monthly subscription
+235,2,3,20241029,380.19,Expensify,Team offsite travel
+236,2,3,20241023,5083.48,Uber Business,Client visit
+237,2,5,20241015,4189.48,Salesforce,Performance marketing
+238,2,5,20241003,4104.81,Meta Ads,Digital campaign Q4
+239,2,5,20241008,18320.91,Google Ads,Performance marketing
+240,2,6,20241018,822.27,LinkedIn Learning,Skills development course
+241,2,6,20241021,1033.4,Udemy Business,Skills development course
+242,2,1,20241127,4376.52,Rippling,Payroll processing fee
+243,2,1,20241114,6514.9,ADP Payroll,Monthly payroll run
+244,2,1,20241119,5639.66,ADP Payroll,Benefits administration
+245,2,1,20241101,21921.02,Gusto,Monthly payroll run
+246,2,2,20241113,3885.01,GitHub,Annual license renewal
+247,2,3,20241108,3761.35,Uber Business,Client visit
+248,2,3,20241126,1273.83,Marriott,Client visit
+249,2,5,20241115,467.53,HubSpot,Performance marketing
+250,2,5,20241127,587.74,HubSpot,Brand awareness push
+251,2,5,20241114,21924.01,HubSpot,Digital campaign Q4
+252,2,5,20241101,1966.68,Meta Ads,Brand awareness push
+253,2,6,20241118,1577.87,Udemy Business,Employee training program
+254,2,6,20241106,318.55,Udemy Business,Employee training program
+255,2,1,20241211,3235.53,ADP Payroll,Payroll processing fee
+256,2,1,20241204,27446.78,Rippling,Benefits administration
+257,2,1,20241205,5130.95,Rippling,Benefits administration
+258,2,1,20241210,5326.61,Gusto,Payroll processing fee
+259,2,2,20241211,3745.52,Microsoft 365,Monthly subscription
+260,2,3,20241227,5165.73,Expensify,Client visit
+261,2,5,20241220,12575.43,Salesforce,Performance marketing
+262,2,5,20241230,6625.45,Salesforce,Performance marketing
+263,2,5,20241216,138.23,LinkedIn Ads,Performance marketing
+264,2,5,20241206,6111.2,Google Ads,Brand awareness push
+265,2,6,20241226,1425.47,Udemy Business,Employee training program
+266,2,6,20241224,364.58,Udemy Business,Employee training program
+267,3,1,20240112,2796.9,Rippling,Monthly payroll run
+268,3,1,20240103,46366.43,Rippling,Benefits administration
+269,3,3,20240102,4183.62,Delta Airlines,Sales trip
+270,3,3,20240115,3025.42,Delta Airlines,Sales trip
+271,3,4,20240115,1510.98,Cisco Hardware,Data center upgrade
+272,3,4,20240123,11614.96,Cisco Hardware,Data center upgrade
+273,3,4,20240102,1472.6,CDW,Server hardware
+274,3,2,20240126,1399.33,GitHub,Monthly subscription
+275,3,2,20240116,1270.8,Slack,Annual license renewal
+276,3,6,20240102,901.65,LinkedIn Learning,Leadership workshop
+277,3,6,20240115,426.46,Udemy Business,Employee training program
+278,3,1,20240228,11574.58,Gusto,Monthly payroll run
+279,3,1,20240205,6180.95,Rippling,Benefits administration
+280,3,1,20240207,21358.31,Gusto,Payroll processing fee
+281,3,1,20240229,6817.81,Rippling,Benefits administration
+282,3,3,20240214,7061.71,Marriott,Sales trip
+283,3,4,20240223,10016.5,CDW,Server hardware
+284,3,4,20240220,3481.36,Dell Technologies,Data center upgrade
+285,3,4,20240201,713.37,Dell Technologies,Network equipment
+286,3,4,20240208,40.42,Dell Technologies,Server hardware
+287,3,2,20240207,559.67,AWS,Monthly subscription
+288,3,2,20240214,2355.21,Zoom,Monthly subscription
+289,3,6,20240215,1415.01,Coursera Business,Leadership workshop
+290,3,1,20240328,8170.08,Rippling,Monthly payroll run
+291,3,1,20240321,42185.69,Gusto,Monthly payroll run
+292,3,3,20240321,7026.3,Uber Business,Conference attendance
+293,3,4,20240322,3980.25,Dell Technologies,Server hardware
+294,3,4,20240327,8881.35,Dell Technologies,Network equipment
+295,3,2,20240320,1422.89,Microsoft 365,Monthly subscription
+296,3,2,20240328,1406.44,GitHub,Monthly subscription
+297,3,6,20240326,1086.11,LinkedIn Learning,Employee training program
+298,3,6,20240325,156.41,Udemy Business,Employee training program
+299,3,1,20240423,12504.24,Gusto,Monthly payroll run
+300,3,1,20240403,33333.87,Gusto,Monthly payroll run
+301,3,3,20240418,7692.33,Uber Business,Team offsite travel
+302,3,4,20240403,5215.1,Cisco Hardware,Network equipment
+303,3,4,20240401,8289.71,Cisco Hardware,Network equipment
+304,3,2,20240405,2265.57,GitHub,Monthly subscription
+305,3,2,20240422,597.24,Microsoft 365,SaaS tooling
+306,3,6,20240401,633.48,Coursera Business,Employee training program
+307,3,6,20240411,778.64,Coursera Business,Employee training program
+308,3,1,20240510,21132.89,ADP Payroll,Payroll processing fee
+309,3,1,20240502,9268.18,Gusto,Monthly payroll run
+310,3,1,20240529,8352.83,Gusto,Benefits administration
+311,3,1,20240503,11175.58,Gusto,Monthly payroll run
+312,3,3,20240529,7323.83,Delta Airlines,Client visit
+313,3,4,20240510,7991.94,Dell Technologies,Data center upgrade
+314,3,4,20240508,5007.11,CDW,Data center upgrade
+315,3,2,20240523,169.27,Zoom,SaaS tooling
+316,3,2,20240523,2331.82,AWS,SaaS tooling
+317,3,6,20240517,57.63,Udemy Business,Skills development course
+318,3,6,20240501,1266.08,Coursera Business,Skills development course
+319,3,1,20240617,4989.78,ADP Payroll,Monthly payroll run
+320,3,1,20240618,23019.7,Gusto,Benefits administration
+321,3,1,20240610,3619.75,Gusto,Benefits administration
+322,3,1,20240624,16505.03,ADP Payroll,Benefits administration
+323,3,3,20240621,7598.72,Marriott,Team offsite travel
+324,3,4,20240617,11323.78,CDW,Network equipment
+325,3,4,20240619,1460.03,Dell Technologies,Data center upgrade
+326,3,2,20240614,2581.59,AWS,Annual license renewal
+327,3,6,20240618,392.83,Udemy Business,Skills development course
+328,3,6,20240621,1044.96,Udemy Business,Skills development course
+329,3,1,20240723,19715.06,ADP Payroll,Payroll processing fee
+330,3,1,20240718,17427.41,Gusto,Monthly payroll run
+331,3,1,20240726,16526.3,Rippling,Monthly payroll run
+332,3,3,20240703,6936.02,Marriott,Conference attendance
+333,3,4,20240719,2172.31,CDW,Server hardware
+334,3,4,20240716,3614.29,Dell Technologies,Data center upgrade
+335,3,4,20240711,3568.55,Cisco Hardware,Data center upgrade
+336,3,4,20240703,3680.43,CDW,Data center upgrade
+337,3,2,20240701,2654.98,Zoom,Monthly subscription
+338,3,6,20240703,48.47,LinkedIn Learning,Employee training program
+339,3,6,20240716,1344.28,Udemy Business,Skills development course
+340,3,1,20240830,32345.53,Gusto,Payroll processing fee
+341,3,1,20240816,21109.78,ADP Payroll,Payroll processing fee
+342,3,3,20240829,2903.51,Delta Airlines,Conference attendance
+343,3,3,20240806,4391.11,Delta Airlines,Team offsite travel
+344,3,4,20240813,1589.5,Dell Technologies,Data center upgrade
+345,3,4,20240809,10741.22,Dell Technologies,Data center upgrade
+346,3,4,20240822,1166.98,Cisco Hardware,Server hardware
+347,3,2,20240821,2525.15,Datadog,Monthly subscription
+348,3,6,20240830,1336.83,LinkedIn Learning,Skills development course
+349,3,1,20240913,34787.32,ADP Payroll,Payroll processing fee
+350,3,1,20240930,28462.68,Gusto,Monthly payroll run
+351,3,3,20240910,9200.0,Delta Airlines,Client visit
+352,3,4,20240926,6225.47,Dell Technologies,Network equipment
+353,3,4,20240925,11024.53,CDW,Server hardware
+354,3,2,20240913,3450.0,Datadog,Annual license renewal
+355,3,6,20240926,1326.81,Coursera Business,Employee training program
+356,3,6,20240916,398.19,Coursera Business,Leadership workshop
+357,3,1,20241024,6296.07,Rippling,Benefits administration
+358,3,1,20241008,19085.5,Gusto,Monthly payroll run
+359,3,1,20241023,15291.62,ADP Payroll,Monthly payroll run
+360,3,1,20241023,8386.59,Gusto,Monthly payroll run
+361,3,3,20241010,6328.89,Marriott,Conference attendance
+362,3,3,20241003,441.87,Delta Airlines,Conference attendance
+363,3,4,20241003,3794.05,CDW,Data center upgrade
+364,3,4,20241008,4699.89,CDW,Data center upgrade
+365,3,4,20241007,146.45,CDW,Server hardware
+366,3,4,20241028,5183.74,CDW,Data center upgrade
+367,3,2,20241001,2622.06,AWS,Monthly subscription
+368,3,6,20241025,949.12,LinkedIn Learning,Skills development course
+369,3,6,20241029,508.53,Udemy Business,Employee training program
+370,3,1,20241119,15330.34,Gusto,Payroll processing fee
+371,3,1,20241105,10228.63,ADP Payroll,Benefits administration
+372,3,1,20241108,25069.99,Gusto,Payroll processing fee
+373,3,1,20241122,2294.21,ADP Payroll,Payroll processing fee
+374,3,3,20241115,6995.45,Marriott,Conference attendance
+375,3,4,20241125,11136.82,Cisco Hardware,Data center upgrade
+376,3,4,20241115,3504.08,Dell Technologies,Server hardware
+377,3,2,20241106,624.46,GitHub,Monthly subscription
+378,3,2,20241119,1894.35,Slack,SaaS tooling
+379,3,6,20241115,1289.58,LinkedIn Learning,Leadership workshop
+380,3,1,20241224,23842.95,Gusto,Payroll processing fee
+381,3,1,20241213,24008.94,ADP Payroll,Payroll processing fee
+382,3,3,20241211,3373.97,Marriott,Client visit
+383,3,3,20241203,3301.29,Marriott,Team offsite travel
+384,3,4,20241205,110.29,Cisco Hardware,Network equipment
+385,3,4,20241212,3743.81,Dell Technologies,Data center upgrade
+386,3,4,20241218,5216.69,Cisco Hardware,Network equipment
+387,3,4,20241218,4416.96,CDW,Server hardware
+388,3,2,20241204,1510.12,Zoom,Annual license renewal
+389,3,2,20241220,1219.55,GitHub,SaaS tooling
+390,3,6,20241206,1428.07,Udemy Business,Employee training program
+391,4,1,20240105,9648.85,Rippling,Monthly payroll run
+392,4,1,20240123,5073.09,Rippling,Payroll processing fee
+393,4,1,20240102,11669.42,ADP Payroll,Monthly payroll run
+394,4,3,20240123,1692.2,Delta Airlines,Sales trip
+395,4,3,20240126,412.62,Marriott,Client visit
+396,4,6,20240126,787.34,Udemy Business,Leadership workshop
+397,4,6,20240125,4057.76,LinkedIn Learning,Skills development course
+398,4,2,20240112,1012.64,AWS,Annual license renewal
+399,4,2,20240116,416.15,Datadog,Annual license renewal
+400,4,1,20240229,14666.16,Rippling,Monthly payroll run
+401,4,1,20240222,5353.18,Rippling,Payroll processing fee
+402,4,1,20240227,5106.76,ADP Payroll,Benefits administration
+403,4,3,20240229,398.75,Delta Airlines,Sales trip
+404,4,3,20240212,1939.81,Expensify,Team offsite travel
+405,4,6,20240207,1334.02,LinkedIn Learning,Skills development course
+406,4,6,20240209,2918.61,LinkedIn Learning,Skills development course
+407,4,2,20240202,1235.9,Microsoft 365,SaaS tooling
+408,4,2,20240223,180.09,Zoom,Monthly subscription
+409,4,1,20240321,9857.83,Gusto,Benefits administration
+410,4,1,20240326,2656.47,Rippling,Payroll processing fee
+411,4,1,20240329,12512.82,Gusto,Benefits administration
+412,4,1,20240328,1133.12,ADP Payroll,Payroll processing fee
+413,4,3,20240312,1357.79,Marriott,Conference attendance
+414,4,3,20240311,1075.15,Marriott,Sales trip
+415,4,6,20240327,1290.4,LinkedIn Learning,Leadership workshop
+416,4,6,20240319,3193.44,Udemy Business,Skills development course
+417,4,2,20240314,1459.11,GitHub,Monthly subscription
+418,4,1,20240419,10108.79,Gusto,Benefits administration
+419,4,1,20240422,19076.71,ADP Payroll,Monthly payroll run
+420,4,3,20240411,2221.7,Expensify,Client visit
+421,4,3,20240426,159.48,Delta Airlines,Client visit
+422,4,6,20240429,4140.61,Coursera Business,Employee training program
+423,4,2,20240404,899.6,Microsoft 365,SaaS tooling
+424,4,2,20240401,354.45,Microsoft 365,SaaS tooling
+425,4,1,20240514,5296.19,Gusto,Payroll processing fee
+426,4,1,20240529,7381.58,ADP Payroll,Monthly payroll run
+427,4,1,20240529,13875.39,ADP Payroll,Benefits administration
+428,4,3,20240508,2264.06,Delta Airlines,Sales trip
+429,4,6,20240517,4847.14,Coursera Business,Skills development course
+430,4,2,20240501,1275.47,Zoom,Annual license renewal
+431,4,2,20240528,179.31,GitHub,Monthly subscription
+432,4,1,20240625,12824.88,Gusto,Payroll processing fee
+433,4,1,20240611,1282.41,Gusto,Monthly payroll run
+434,4,1,20240610,10263.28,Gusto,Benefits administration
+435,4,1,20240613,1595.33,ADP Payroll,Benefits administration
+436,4,3,20240627,1625.53,Delta Airlines,Client visit
+437,4,3,20240628,430.11,Uber Business,Sales trip
+438,4,6,20240619,4512.22,Coursera Business,Leadership workshop
+439,4,2,20240624,1274.35,Microsoft 365,Annual license renewal
+440,4,1,20240715,5801.54,Rippling,Payroll processing fee
+441,4,1,20240725,12765.58,Gusto,Monthly payroll run
+442,4,1,20240729,6065.66,Rippling,Payroll processing fee
+443,4,3,20240719,2144.52,Delta Airlines,Conference attendance
+444,4,6,20240729,3054.07,Udemy Business,Skills development course
+445,4,6,20240726,1370.26,Coursera Business,Employee training program
+446,4,2,20240726,223.62,Slack,Annual license renewal
+447,4,2,20240731,1236.15,Slack,SaaS tooling
+448,4,1,20240828,19209.65,Rippling,Monthly payroll run
+449,4,1,20240821,2301.68,Rippling,Benefits administration
+450,4,1,20240816,1799.83,Rippling,Monthly payroll run
+451,4,1,20240806,4924.13,Rippling,Monthly payroll run
+452,4,3,20240827,2411.16,Delta Airlines,Client visit
+453,4,6,20240809,507.1,LinkedIn Learning,Leadership workshop
+454,4,6,20240822,3855.4,LinkedIn Learning,Employee training program
+455,4,2,20240821,1336.92,Zoom,Monthly subscription
+456,4,1,20240902,1535.45,Gusto,Payroll processing fee
+457,4,1,20240902,10761.05,ADP Payroll,Benefits administration
+458,4,1,20240926,9162.63,ADP Payroll,Monthly payroll run
+459,4,1,20240919,5134.9,Rippling,Payroll processing fee
+460,4,3,20240904,2075.5,Expensify,Sales trip
+461,4,6,20240906,4329.67,LinkedIn Learning,Leadership workshop
+462,4,2,20240918,518.63,Slack,Annual license renewal
+463,4,2,20240918,866.38,Datadog,Monthly subscription
+464,4,1,20241024,3467.4,Rippling,Payroll processing fee
+465,4,1,20241007,419.61,ADP Payroll,Benefits administration
+466,4,1,20241001,21257.35,Gusto,Monthly payroll run
+467,4,1,20241021,4083.53,Rippling,Benefits administration
+468,4,3,20241010,1867.2,Marriott,Sales trip
+469,4,3,20241007,400.58,Delta Airlines,Conference attendance
+470,4,6,20241002,4849.93,Udemy Business,Leadership workshop
+471,4,2,20241010,1377.58,AWS,Monthly subscription
+472,4,1,20241104,11198.66,Rippling,Monthly payroll run
+473,4,1,20241104,13885.64,Gusto,Payroll processing fee
+474,4,3,20241104,2143.74,Marriott,Client visit
+475,4,6,20241115,2475.82,Udemy Business,Employee training program
+476,4,6,20241107,1811.5,LinkedIn Learning,Leadership workshop
+477,4,2,20241126,353.04,Datadog,SaaS tooling
+478,4,2,20241108,930.01,Datadog,SaaS tooling
+479,4,1,20241230,1249.49,Gusto,Benefits administration
+480,4,1,20241224,7929.36,Rippling,Payroll processing fee
+481,4,1,20241219,17471.71,ADP Payroll,Payroll processing fee
+482,4,3,20241225,2169.96,Delta Airlines,Sales trip
+483,4,6,20241206,4098.59,Coursera Business,Skills development course
+484,4,6,20241225,680.88,Udemy Business,Skills development course
+485,4,2,20241218,1363.75,GitHub,Monthly subscription
+486,5,1,20240124,4044.61,ADP Payroll,Benefits administration
+487,5,1,20240102,14936.75,Gusto,Payroll processing fee
+488,5,1,20240130,4026.14,Rippling,Benefits administration
+489,5,1,20240102,28144.52,ADP Payroll,Monthly payroll run
+490,5,3,20240115,5457.87,Expensify,Conference attendance
+491,5,3,20240109,904.6,Expensify,Client visit
+492,5,3,20240122,1883.69,Delta Airlines,Client visit
+493,5,3,20240117,3138.77,Marriott,Client visit
+494,5,5,20240112,8803.58,LinkedIn Ads,Brand awareness push
+495,5,5,20240123,3445.35,HubSpot,Brand awareness push
+496,5,5,20240104,6632.72,HubSpot,Performance marketing
+497,5,2,20240116,2583.52,Slack,Annual license renewal
+498,5,2,20240102,242.07,Microsoft 365,SaaS tooling
+499,5,6,20240111,1877.2,LinkedIn Learning,Leadership workshop
+500,5,1,20240212,10743.42,Rippling,Payroll processing fee
+501,5,1,20240212,5421.25,Rippling,Payroll processing fee
+502,5,1,20240229,38595.11,Gusto,Benefits administration
+503,5,3,20240222,6631.31,Delta Airlines,Sales trip
+504,5,3,20240216,3356.65,Delta Airlines,Client visit
+505,5,3,20240226,346.11,Delta Airlines,Sales trip
+506,5,5,20240205,10129.98,Google Ads,Performance marketing
+507,5,5,20240201,8377.31,Meta Ads,Brand awareness push
+508,5,5,20240229,639.7,Google Ads,Digital campaign Q1
+509,5,5,20240207,187.09,Meta Ads,Digital campaign Q1
+510,5,2,20240229,163.38,Zoom,SaaS tooling
+511,5,2,20240222,2539.37,Slack,SaaS tooling
+512,5,6,20240223,19.5,Udemy Business,Leadership workshop
+513,5,6,20240226,1625.54,Coursera Business,Skills development course
+514,5,1,20240306,36412.12,Rippling,Monthly payroll run
+515,5,1,20240307,7138.09,ADP Payroll,Monthly payroll run
+516,5,1,20240328,5596.91,Gusto,Benefits administration
+517,5,1,20240318,4874.16,Gusto,Payroll processing fee
+518,5,3,20240312,2430.06,Expensify,Conference attendance
+519,5,3,20240329,2156.11,Expensify,Team offsite travel
+520,5,3,20240319,5405.54,Uber Business,Sales trip
+521,5,5,20240308,11568.85,HubSpot,Digital campaign Q1
+522,5,5,20240320,6599.8,LinkedIn Ads,Performance marketing
+523,5,2,20240325,2731.61,Microsoft 365,Monthly subscription
+524,5,6,20240305,462.94,Udemy Business,Leadership workshop
+525,5,6,20240326,1244.72,LinkedIn Learning,Leadership workshop
+526,5,1,20240405,775.32,Gusto,Benefits administration
+527,5,1,20240403,9482.29,ADP Payroll,Payroll processing fee
+528,5,1,20240425,39258.25,Rippling,Monthly payroll run
+529,5,3,20240417,6185.4,Expensify,Client visit
+530,5,3,20240423,1561.59,Expensify,Conference attendance
+531,5,3,20240404,3695.54,Delta Airlines,Sales trip
+532,5,5,20240426,11548.89,LinkedIn Ads,Brand awareness push
+533,5,5,20240401,165.96,LinkedIn Ads,Performance marketing
+534,5,5,20240419,7368.9,Meta Ads,Brand awareness push
+535,5,2,20240430,1136.1,Datadog,SaaS tooling
+536,5,2,20240417,1494.69,Zoom,Monthly subscription
+537,5,6,20240403,1734.52,Udemy Business,Employee training program
+538,5,1,20240516,7818.83,ADP Payroll,Monthly payroll run
+539,5,1,20240501,11927.41,Gusto,Payroll processing fee
+540,5,1,20240516,19981.72,ADP Payroll,Payroll processing fee
+541,5,1,20240507,10952.55,ADP Payroll,Monthly payroll run
+542,5,3,20240516,280.15,Marriott,Team offsite travel
+543,5,3,20240517,4072.65,Marriott,Team offsite travel
+544,5,3,20240520,1564.87,Expensify,Sales trip
+545,5,3,20240524,4749.8,Delta Airlines,Client visit
+546,5,5,20240514,2581.45,HubSpot,Brand awareness push
+547,5,5,20240507,16011.56,Meta Ads,Digital campaign Q2
+548,5,2,20240503,799.93,GitHub,Annual license renewal
+549,5,2,20240510,1868.71,Datadog,SaaS tooling
+550,5,6,20240521,1798.66,Coursera Business,Employee training program
+551,5,1,20240617,17316.73,Gusto,Payroll processing fee
+552,5,1,20240620,15010.61,Rippling,Benefits administration
+553,5,1,20240607,19797.37,Gusto,Payroll processing fee
+554,5,3,20240617,2209.0,Uber Business,Conference attendance
+555,5,3,20240627,1246.44,Marriott,Client visit
+556,5,3,20240619,7153.11,Uber Business,Conference attendance
+557,5,3,20240618,389.61,Delta Airlines,Team offsite travel
+558,5,5,20240621,492.43,Meta Ads,Performance marketing
+559,5,5,20240621,2799.36,Google Ads,Brand awareness push
+560,5,5,20240620,10751.88,HubSpot,Performance marketing
+561,5,5,20240607,4251.46,LinkedIn Ads,Performance marketing
+562,5,2,20240620,2576.17,AWS,Annual license renewal
+563,5,6,20240626,1038.55,LinkedIn Learning,Leadership workshop
+564,5,6,20240620,745.15,Coursera Business,Leadership workshop
+565,5,1,20240726,39846.46,ADP Payroll,Benefits administration
+566,5,1,20240704,6284.64,Rippling,Monthly payroll run
+567,5,1,20240730,10659.83,ADP Payroll,Payroll processing fee
+568,5,3,20240729,6241.74,Marriott,Sales trip
+569,5,3,20240718,4840.5,Expensify,Team offsite travel
+570,5,5,20240723,8536.23,Salesforce,Performance marketing
+571,5,5,20240731,8179.31,Meta Ads,Performance marketing
+572,5,2,20240730,1238.22,Datadog,SaaS tooling
+573,5,2,20240723,1435.75,GitHub,Monthly subscription
+574,5,6,20240718,204.84,Coursera Business,Employee training program
+575,5,6,20240705,1754.42,Udemy Business,Skills development course
+576,5,1,20240816,27355.11,ADP Payroll,Payroll processing fee
+577,5,1,20240821,25138.33,Rippling,Benefits administration
+578,5,3,20240806,3215.44,Marriott,Team offsite travel
+579,5,3,20240829,7493.26,Delta Airlines,Team offsite travel
+580,5,5,20240826,3102.75,HubSpot,Brand awareness push
+581,5,5,20240812,277.41,Meta Ads,Brand awareness push
+582,5,5,20240808,1345.83,HubSpot,Performance marketing
+583,5,5,20240819,14649.76,Salesforce,Digital campaign Q3
+584,5,2,20240819,1707.85,Datadog,Monthly subscription
+585,5,2,20240809,1176.04,GitHub,Monthly subscription
+586,5,6,20240827,1880.74,LinkedIn Learning,Employee training program
+587,5,1,20240923,5811.11,Rippling,Benefits administration
+588,5,1,20240916,4238.65,Gusto,Benefits administration
+589,5,1,20240927,40945.05,Rippling,Payroll processing fee
+590,5,3,20240913,6210.25,Delta Airlines,Team offsite travel
+591,5,3,20240916,2295.09,Delta Airlines,Team offsite travel
+592,5,3,20240913,1553.99,Delta Airlines,Team offsite travel
+593,5,5,20240919,8987.75,Meta Ads,Performance marketing
+594,5,5,20240926,8606.83,HubSpot,Brand awareness push
+595,5,2,20240925,2549.16,Slack,Monthly subscription
+596,5,6,20240916,1732.43,LinkedIn Learning,Skills development course
+597,5,1,20241009,24092.17,Rippling,Payroll processing fee
+598,5,1,20241023,23228.34,Gusto,Benefits administration
+599,5,1,20241018,2394.16,Gusto,Benefits administration
+600,5,3,20241001,879.45,Marriott,Client visit
+601,5,3,20241002,4319.34,Delta Airlines,Conference attendance
+602,5,3,20241024,5439.22,Delta Airlines,Conference attendance
+603,5,5,20241004,10388.93,Google Ads,Performance marketing
+604,5,5,20241011,3643.46,LinkedIn Ads,Performance marketing
+605,5,5,20241024,442.25,HubSpot,Digital campaign Q4
+606,5,5,20241024,4423.74,HubSpot,Digital campaign Q4
+607,5,2,20241014,2509.16,Slack,Monthly subscription
+608,5,6,20241021,1724.1,Coursera Business,Employee training program
+609,5,1,20241129,17957.5,ADP Payroll,Payroll processing fee
+610,5,1,20241128,12152.92,ADP Payroll,Monthly payroll run
+611,5,1,20241111,6290.72,Rippling,Monthly payroll run
+612,5,1,20241118,14813.69,Gusto,Benefits administration
+613,5,3,20241114,3555.65,Marriott,Conference attendance
+614,5,3,20241125,7430.32,Delta Airlines,Team offsite travel
+615,5,5,20241129,17898.41,Meta Ads,Digital campaign Q4
+616,5,5,20241112,1436.08,LinkedIn Ads,Digital campaign Q4
+617,5,5,20241112,146.37,HubSpot,Performance marketing
+618,5,2,20241119,1691.92,AWS,Annual license renewal
+619,5,2,20241129,1003.02,Slack,Monthly subscription
+620,5,6,20241118,1253.94,Udemy Business,Skills development course
+621,5,6,20241115,551.06,Coursera Business,Leadership workshop
+622,5,1,20241217,5359.51,Rippling,Monthly payroll run
+623,5,1,20241218,31170.17,Gusto,Monthly payroll run
+624,5,1,20241210,19409.31,Gusto,Payroll processing fee
+625,5,1,20241216,1602.51,Gusto,Payroll processing fee
+626,5,3,20241223,6165.76,Expensify,Conference attendance
+627,5,3,20241203,4725.08,Uber Business,Team offsite travel
+628,5,5,20241202,7260.08,Meta Ads,Brand awareness push
+629,5,5,20241206,9192.02,LinkedIn Ads,Performance marketing
+630,5,2,20241217,236.74,AWS,Annual license renewal
+631,5,2,20241217,2299.57,Datadog,SaaS tooling
+632,5,6,20241211,1059.13,LinkedIn Learning,Skills development course
+633,5,6,20241204,633.84,Coursera Business,Leadership workshop

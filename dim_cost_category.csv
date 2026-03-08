@@ -1,0 +1,7 @@
+category_id,category_name,category_group
+1,Salaries & Benefits,OPEX
+2,Software & Licenses,OPEX
+3,Travel & Expenses,OPEX
+4,Infrastructure,CAPEX
+5,Marketing Campaigns,OPEX
+6,Training & Dev,OPEX
